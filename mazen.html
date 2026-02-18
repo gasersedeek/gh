@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تهنئة رمضان | روح ومحبة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #ffcf67;
+            --dark-blue: #020617;
+            --royal-purple: #1e1b4b;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at center, var(--royal-purple), var(--dark-blue));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* خلفية النجوم اللامعة */
+        .stars-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* واجهة إدخال الاسم */
+        #welcome-screen {
+            z-index: 10;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 207, 103, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: 0.8s all ease;
+        }
+
+        h2 { font-family: 'Aref Ruqaa', serif; color: var(--gold); font-size: 2rem; }
+
+        input {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            padding: 15px 25px;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            width: 250px;
+            margin-bottom: 20px;
+            font-family: 'Tajawal';
+        }
+
+        .btn-start {
+            background: var(--gold);
+            color: var(--dark-blue);
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 207, 103, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-start:hover { transform: scale(1.1); box-shadow: 0 8px 20px rgba(255, 207, 103, 0.6); }
+
+        /* الكرت الرمضاني */
+        #card-container {
+            display: none;
+            z-index: 20;
+            perspective: 1000px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: 1.2s all cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ramadan-card {
+            width: 380px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 3px solid var(--gold);
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 207, 103, 0.2);
+        }
+
+        /* الهلال */
+        .moon {
+            font-size: 5rem;
+            color: var(--gold);
+            filter: drop-shadow(0 0 15px var(--gold));
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .greeting-text {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .user-name {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: #fff;
+            display: block;
+            margin: 15px 0;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            padding: 0 20px;
+        }
+
+        /* فوانيس وهمية زينة */
+        .lantern {
+            position: absolute;
+            top: -20px;
+            font-size: 2rem;
+        }
+        .l1 { left: 30px; animation: swing 3s infinite ease-in-out; }
+        .l2 { right: 30px; animation: swing 3.5s infinite ease-in-out; }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-10deg); origin: top; }
+            50% { transform: rotate(10deg); origin: top; }
+        }
+
+        /* حركة النجوم المتساقطة */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+
+    <div id="welcome-screen">
+        <div style="font-size: 4rem; margin-bottom: 10px;">🕌</div>
+        <h2>أهلاً بك في ظلال رمضان</h2>
+        <p>اكتب اسمك لنضيء لك التهنئة</p>
+        <input type="text" id="nameInput" placeholder="اكتب اسمك هنا..." maxlength="15">
+        <br>
+        <button class="btn-start" onclick="showGreeting()">دخول</button>
+    </div>
+
+    <div id="card-container">
+        <div class="ramadan-card">
+            <span class="lantern l1">🏮</span>
+            <span class="lantern l2">🏮</span>
+            <span class="moon">🌙</span>
+            <div class="greeting-text">رمضان كريم</div>
+            <div class="user-name" id="nameDisplay"></div>
+            <p class="message">
+                مبارك عليك الشهر الفضيل، أعاده الله عليك بالخير واليمن والبركات، وجعل أيامك كلها طاعة وسعادة.
+            </p>
+            <div style="margin-top: 25px; color: var(--gold); font-size: 1.5rem;">✨ ✨ ✨</div>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء نجوم في الخلفية بشكل عشوائي
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        function showGreeting() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name === "") {
+                alert("يا ليت تكتب اسمك عشان تكتمل الروح! ✨");
+                return;
+            }
+
+            // إخفاء الشاشة الأولى
+            const welcome = document.getElementById('welcome-screen');
+            welcome.style.opacity = '0';
+            welcome.style.transform = 'translateY(-20px)';
+            
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                
+                // عرض الكرت
+                const card = document.getElementById('card-container');
+                const nameDisplay = document.getElementById('nameDisplay');
+                
+                nameDisplay.innerText = name;
+                card.style.display = 'block';
+                
+                // تفعيل الأنيميشن
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'scale(1)';
+                }, 100);
+            }, 800);
+        }
+    </script>
+</body>
+</html>
